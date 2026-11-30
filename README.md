@@ -49,6 +49,13 @@ uncommitted changes in the current checkout.
 | Transformers | **5.16.1**, with the compatible framework constraints in this checkout |
 | CI / frontend build Node | **26.8.1** (current stable) |
 
+The production TypeScript builds use the official compiler bridge:
+`npm run build` in `studio/frontend`, `npm run build` in `website`, and
+`jlpm build:prod` in `docker/jupyter/unsloth_labext`. These projects resolve
+`tsc` to TypeScript 7 through `@typescript/native`; Studio frontend tooling
+that still imports the classic compiler API resolves `typescript` to
+`@typescript/typescript6`.
+
 Python 3.12/3.13, Python 3.14 before 3.14.7, 3.15, PyPy, prereleases and
 free-threaded `3.14t` builds are unsupported, including `--no-torch` installs.
 Full installs resolve the vendored Zoo companion **before** local Core; do not
